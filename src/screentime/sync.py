@@ -35,7 +35,7 @@ class RunResult:
     sent: dict[str, int] = field(default_factory=dict)
     queued: dict[str, int] = field(default_factory=dict)
     errors: list[str] = field(default_factory=list)
-    on_screen: bool | None = None  # this account's session on screen (False: another account is)
+    on_screen: bool | None = None  # this account's session on screen and seen (False: another account, lock, sleep)
 
 
 def _exported(path: Path) -> dict:
@@ -164,7 +164,7 @@ def run(settings: Settings) -> RunResult:
         _forget_removed_servers(state, {server.name for server in settings.servers})
         now = datetime.now(UTC)
         replay = now.isoformat() < state.get("replay_until", "")
-        result.on_screen = session.on_console()
+        result.on_screen = session.on_screen()
         away = session.load()  # the console agent's samples
         latest_by_server = state.setdefault("latest", {})
         devices: dict[str, dict[str, Any]] = {}

@@ -1,6 +1,7 @@
 """The launchd agents: the collector (Full Disk Access, copies the stores) and the tracker (no access, sandboxed, reads
 the copies and sends them), both every minute; and the console check (sandboxed, every few seconds), which notes when
-another account is on screen (session.py)."""
+nobody can see this session: another account on screen, a locked
+screen or a sleeping display (session.py)."""
 
 from __future__ import annotations
 
@@ -19,7 +20,7 @@ from .sandbox import SANDBOX_EXEC, profile_path, write_profile
 DEFAULT_LABEL = "com.netbriler.screentime"
 LABEL = os.getenv("SCREENTIME_AGENT_LABEL") or DEFAULT_LABEL
 INTERVAL_S = 60
-CONSOLE_INTERVAL_S = 10  # a Python start and one stat: cheap enough to know a switch to within seconds
+CONSOLE_INTERVAL_S = 10  # a Python start, a stat and a CoreGraphics call: cheap enough to know within seconds
 LOG_MAX_BYTES = 5 * 1024 * 1024
 
 

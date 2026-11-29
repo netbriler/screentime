@@ -127,11 +127,13 @@ Authorization: Bearer <token>
              "start": "2026-11-22T09:00:00+00:00", "end": "2026-11-22T09:12:30+00:00", "background": false}]}
 ```
 
-`background` marks this Mac's events from a session that was not on screen for at least a minute of them. With fast
-user switching, Screen Time in the account left behind keeps counting its front app as used while another account
-is on screen. A third agent, `com.netbriler.screentime.console`, runs every 10 seconds in your session either way,
-sandboxed like the tracker: one Python start and one look at who owns `/dev/console`. It keeps the stretches with
-another account on screen in `away.json`; such events are only marked, never shortened.
+`background` marks this Mac's events from at least a minute nobody could see. Screen Time keeps counting the app
+left in front: in the account left behind with fast user switching, and with the lid closed or the screen locked
+while the Mac stays awake (a build, a chat with an agent). A third agent, `com.netbriler.screentime.console`, runs
+every 10 seconds in your session either way, sandboxed like the tracker: one Python start, a look at who owns
+`/dev/console`, and a CoreGraphics call for a locked screen or a sleeping display. It also reads the kernel's last
+sleep and wake times, since nothing runs during real sleep. It keeps those stretches in `away.json`; such events are
+only marked, never shortened.
 
 Nothing is sent when nothing is new. Each server has its own queue in
 `~/Library/Application Support/screentime/state.json`: one that is down keeps its events and gets them on a later
