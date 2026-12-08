@@ -30,17 +30,30 @@ class SendError(RuntimeError):
     pass
 
 
+def headers(server: Server) -> dict[str, str]:
+    result = {"Authorization": f"Bearer {server.token}", "User-Agent": USER_AGENT}
+    if server.access_id and server.access_secret:
+        result["CF-Access-Client-Id"] = server.access_id
+        result["CF-Access-Client-Secret"] = server.access_secret
+    return result
+
+
 def post(server: Server, body: dict[str, Any], timeout: float, ca_bundle: Path | None = None) -> dict[str, Any]:
     try:
         response = requests.post(
             server.url,
             json=body,
-            headers={"Authorization": f"Bearer {server.token}", "User-Agent": USER_AGENT},
+            headers=headers(server),
             timeout=timeout,
             verify=str(ca_bundle) if ca_bundle else True,
+            allow_redirects=False,  # Cloudflare Access sends unauthorized requests to its login page
         )
     except requests.RequestException as exc:
         raise SendError(f"{server.name}: cannot reach the server ({exc.__class__.__name__})") from exc
+    if response.is_redirect:
+        location = response.headers.get("Location", "")
+        hint = "check access_id/access_secret" if "cloudflareaccess.com" in location else "check the url"
+        raise SendError(f"{server.name}: HTTP {response.status_code} redirect to {location[:120]} ({hint})")
     if response.status_code != 200:
         raise SendError(f"{server.name}: HTTP {response.status_code}: {response.text[:200]}")
     try:

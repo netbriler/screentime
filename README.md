@@ -91,6 +91,8 @@ again.
 name = "Production"
 url = "https://example.com/screentime-tracker/<path>/"   # SCREENTIME_TRACKER_PATH on the server
 token = "<token>"                                       # SCREENTIME_TRACKER_TOKEN
+# access_id = "<id>.access"                             # optional: Cloudflare Access service token, see below
+# access_secret = "<secret>"
 
 [[servers]]                     # optional: more servers, e.g. a local one for development
 name = "Local"
@@ -108,6 +110,10 @@ knowledgec = true               # this Mac
 enabled = true                  # false: no requests to Apple at all
 countries = ["us", "id", "pl", "th", "ge", "ua"]   # storefronts in order; the next only for apps not found yet
 ```
+
+**A server behind Cloudflare Access.** Put a service token in the server's `access_id` and `access_secret`: every
+request then carries `CF-Access-Client-Id` and `CF-Access-Client-Secret`. Redirects are not followed, so a rejected
+token shows up as an error naming Access instead of "the reply is not JSON".
 
 **A server behind a local TLS proxy.** The tracker checks https certificates against the bundle it ships with. A
 launchd agent does not get your shell's `REQUESTS_CA_BUNDLE` or `SSL_CERT_FILE`, so a server reached through a local

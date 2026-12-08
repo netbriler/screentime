@@ -11,6 +11,8 @@ name = "Local"
 url = "http://localhost:8000/screentime-tracker/<path>/"
 token = "<token>"
 enabled = true
+# access_id = "<id>.access"     # optional: Cloudflare Access service token for a server behind Access
+# access_secret = "<secret>"
 
 # ca_bundle = "~/.config/cf-proxy/bundle.pem"  # optional: trust these certificates for https (a local proxy with
 #                                             its own CA); the sandbox lets the tracker read only this file
@@ -46,6 +48,9 @@ class Server:
     url: str
     token: str
     enabled: bool = True
+    # Cloudflare Access service token, sent as CF-Access-Client-Id / CF-Access-Client-Secret when both are set.
+    access_id: str = ""
+    access_secret: str = ""
 
 
 @dataclass(frozen=True)
@@ -82,6 +87,8 @@ def load_settings(path: Path | None = None) -> Settings:
             url=str(item["url"]).strip(),
             token=str(item["token"]).strip(),
             enabled=bool(item.get("enabled", True)),
+            access_id=str(item.get("access_id") or "").strip(),
+            access_secret=str(item.get("access_secret") or "").strip(),
         )
         for index, item in enumerate(raw.get("servers") or [])
         if item.get("url") and item.get("token")
