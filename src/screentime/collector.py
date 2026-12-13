@@ -32,6 +32,7 @@ def build() -> Path:
     with as_file(files("screentime").joinpath("collector/screentime-collector.c")) as source:
         result = subprocess.run(
             ["xcrun", "clang", "-O2", "-Wall", "-o", str(target), str(source), "-lsqlite3"],
+            check=False,
             capture_output=True,
             text=True,
         )

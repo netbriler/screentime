@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime, timedelta
 import json
+from pathlib import Path
 import sqlite3
 import struct
 import zlib
-from datetime import datetime, timedelta, timezone
-from pathlib import Path
 
 from screentime.sources import model_name
 from screentime.sources.biome import (
@@ -22,7 +22,7 @@ PAD = "00000000-0000-4000-8000-000000000002"
 TV = "00000000-0000-4000-8000-000000000003"
 STRAY = "00000000-0000-4000-8000-000000000004"
 T0 = 800_000_000.0  # CFAbsoluteTime, 2026-05-08
-EPOCH = datetime(2001, 1, 1, tzinfo=timezone.utc)
+EPOCH = datetime(2001, 1, 1, tzinfo=UTC)
 
 
 def event(bundle: str, cf: float, gained: bool) -> bytes:
@@ -168,7 +168,7 @@ def test_read_incremental(tmp_path: Path) -> None:
     assert [(e.device_id, e.bundle_id, e.start, e.end) for e in events] == [
         (PHONE, "com.example.mail", at(T0), at(T0 + 60))
     ]
-    assert events[0].start.tzinfo is timezone.utc
+    assert events[0].start.tzinfo is UTC
     state = json.loads(json.dumps(state))  # the importer stores it as JSON
     assert source.read(state) == ([], state)
 

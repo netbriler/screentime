@@ -181,7 +181,7 @@ def show(settings: Settings) -> int:
     for source in enabled_sources(settings):
         try:
             devices = source.devices()
-        except Exception as exc:  # a status screen shows problems instead of failing on them
+        except Exception as exc:  # noqa: BLE001 - a status screen shows problems instead of failing on them
             print(f"  {_mark(False)} {source.name}: {exc}")
             continue
         for device in devices:

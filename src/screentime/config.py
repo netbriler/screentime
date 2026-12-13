@@ -38,7 +38,6 @@ from pathlib import Path
 import sys
 import tomllib
 
-
 DEFAULT_COUNTRIES = ("us", "id", "pl", "th", "ge", "ua")
 
 

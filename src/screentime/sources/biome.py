@@ -25,12 +25,12 @@ the newest known segment and anything after it.
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from datetime import UTC, datetime, timedelta
 import logging
+from pathlib import Path
 import sqlite3
 import struct
-from collections.abc import Iterator
-from datetime import datetime, timedelta, timezone
-from pathlib import Path
 from typing import Any
 
 from screentime._vendor import ccl_segb
@@ -41,7 +41,7 @@ log = logging.getLogger(__name__)
 STREAM = Path("Biome/streams/restricted/App.InFocus/remote")
 SYNC_DB = Path("Biome/sync/sync.db")
 KNOWLEDGE_DB = Path("Application Support/Knowledge/knowledgeC.db")
-APPLE_EPOCH = datetime(2001, 1, 1, tzinfo=timezone.utc)
+APPLE_EPOCH = datetime(2001, 1, 1, tzinfo=UTC)
 PLATFORM_IOS = 2  # DevicePeer.platform for iOS/iPadOS (4 = macOS, 5 = tvOS)
 WRITTEN = 1  # SEGB entry state; 3 = deleted, 4 = empty
 

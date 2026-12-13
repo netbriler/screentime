@@ -72,6 +72,7 @@ def _installed(bundle_id: str) -> AppInfo:
     try:
         paths = subprocess.run(
             ["mdfind", f'kMDItemCFBundleIdentifier == "{bundle_id}"'],
+            check=False,
             capture_output=True,
             text=True,
             timeout=10,

@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+from collections.abc import Iterator
 from contextlib import contextmanager
 import fcntl
 from pathlib import Path
-from typing import Iterator, TextIO
+from typing import TextIO
 
 
 class LockBusyError(RuntimeError):

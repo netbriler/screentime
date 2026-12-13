@@ -23,8 +23,8 @@ screentime = ["data/*.json", "collector/*.c", "py.typed"]
 
 [dependency-groups]
 dev = [
-    "pytest>=8,<9",
-    "ruff>=0.9,<1",
+    "pytest>=9.2,<10",
+    "ruff>=0.17.7,<1",
 ]
 
 [tool.pytest.ini_options]
@@ -35,3 +35,7 @@ target-version = "py311"
 line-length = 119
 # Vendored upstream code stays byte-identical, see THIRD_PARTY_NOTICES.md.
 extend-exclude = ["src/screentime/_vendor"]
+
+[tool.ruff.lint.isort]
+# Imports sort by module name, `import x` and `from x import y` together.
+force-sort-within-sections = true

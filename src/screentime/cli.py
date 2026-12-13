@@ -10,11 +10,9 @@ import subprocess
 import sys
 
 from . import __version__, collector, launchd, sandbox, status
-from .config import config_path, load_settings
-from .locking import LockBusyError
+from .config import config_path, data_dir, load_settings
+from .locking import LockBusyError, process_lock
 from .sender import SendError, post
-from .config import data_dir
-from .locking import process_lock
 from .state import load_state, save_state
 from .sync import run, start_replay
 
@@ -79,6 +77,7 @@ def _test_sandbox() -> bool:
         return True
     result = subprocess.run(
         [sandbox.SANDBOX_EXEC, "-f", str(profile), str(launchd.program()), "sandbox-check"],
+        check=False,
         capture_output=True,
         text=True,
         timeout=60,

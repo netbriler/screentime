@@ -12,8 +12,8 @@ import shutil
 import subprocess
 import sys
 
-from .config import config_path
 from .collector import binary_path
+from .config import config_path
 from .sandbox import SANDBOX_EXEC, profile_path, write_profile
 
 # SCREENTIME_AGENT_LABEL lets a test agent run next to the real one.

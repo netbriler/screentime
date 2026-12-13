@@ -20,24 +20,24 @@ cursor is the creation date (not the end) and re-reads ``OVERLAP_SECONDS``.
 
 from __future__ import annotations
 
+from datetime import UTC, datetime, timedelta
+from functools import cached_property
 import json
 import logging
 import os
+from pathlib import Path
 import re
 import shutil
 import sqlite3
 import subprocess
 import tempfile
-from datetime import datetime, timedelta, timezone
-from functools import cached_property
-from pathlib import Path
 from typing import Any
 
 from . import Device, UsageEvent
 
 log = logging.getLogger(__name__)
 
-CORE_DATA_EPOCH = datetime(2001, 1, 1, tzinfo=timezone.utc)
+CORE_DATA_EPOCH = datetime(2001, 1, 1, tzinfo=UTC)
 OVERLAP_SECONDS = 3600.0
 COPY_ATTEMPTS = 3
 

@@ -1,7 +1,7 @@
+from datetime import UTC, datetime
 import itertools
-import sqlite3
-from datetime import datetime, timezone
 from pathlib import Path
+import sqlite3
 
 import pytest
 
@@ -90,8 +90,8 @@ def test_converts_core_data_time_to_utc(db):
     [event], _ = kc.KnowledgeCSource(path).read(None)
     assert event.device_id == f"mac:{UUID}"
     assert event.bundle_id == "com.example.app"
-    assert event.start == datetime(2001, 1, 1, tzinfo=timezone.utc)
-    assert event.end == datetime(2001, 1, 1, 0, 1, 30, 500000, tzinfo=timezone.utc)
+    assert event.start == datetime(2001, 1, 1, tzinfo=UTC)
+    assert event.end == datetime(2001, 1, 1, 0, 1, 30, 500000, tzinfo=UTC)
 
 
 def test_filters_streams_empty_and_zero_length_rows(db):
